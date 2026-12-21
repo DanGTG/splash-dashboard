@@ -341,6 +341,7 @@ function renderHeader(p) {
   const d = p.memory_plan && p.memory_plan.device;
   const dev = [];
   if (d && d.device_name) dev.push(d.device_name);
+  if (d && d.physical_memory_bytes != null) dev.push(Math.round(d.physical_memory_bytes / GIB) + " GB RAM");
   if (d && d.gpu_core_count != null) dev.push(d.gpu_core_count + " GPU cores");
   if (d && d.macos_version) dev.push("macOS " + shortMacos(d.macos_version));
   $("devSpec").textContent = dev.join(" · ");
